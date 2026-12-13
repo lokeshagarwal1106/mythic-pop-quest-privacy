@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
+<title>A living sky for you · AURA 4K</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;text-align:center;background:#040b1a;color:white;font:16px system-ui;padding:1rem;max-width:32rem}h1{font-size:1.6rem}article{--tone:#60ffcc;width:min(80vw,280px);height:min(130vw,440px);margin:auto;position:relative;overflow:hidden;border-radius:26px;background:linear-gradient(160deg,#080c23,#1d2962 52%,#081223 73%);display:grid;place-content:center;gap:1rem;isolation:isolate}article:before{content:"";position:absolute;inset:-70%;background:repeating-radial-gradient(ellipse at 50% 0%,transparent 37%,var(--tone) 46%,transparent 47%,#9369ff55 51%,transparent 56%);animation:sky 7s ease-in-out infinite alternate;z-index:-2}canvas{width:100%;height:100%;position:absolute;inset:0;z-index:-1}time{font-size:3.4rem;font-weight:200}strong{font-size:1.6rem;color:var(--tone)}strong,span{overflow-wrap:anywhere;padding:0 12px;text-shadow:0 1px 5px black}[hidden]{display:none!important}a,button{display:block;margin:14px auto;color:#68ffda;font:inherit;background:none;border:none;text-decoration:underline}a:first-of-type{background:#68ffda;border-radius:30px;color:#061323;padding:14px;text-decoration:none;font-weight:700;max-width:320px}p{color:#c2cbe0;font-size:14px}@keyframes sky{from{transform:rotate(-18deg)}to{transform:rotate(20deg)}}@media(prefers-reduced-motion:reduce){article:before{animation:none}}</style>
+<h1>A living sky for you</h1><article><time></time><strong></strong><span id="goal"></span><canvas width="560" height="880"></canvas><button id="reveal" hidden>Reveal message</button></article>
+<a id="open" hidden>Open design in AURA 4K</a><a href="https://play.google.com/store/apps/details?id=com.aura4k.depthstudio">Get AURA 4K for Android</a>
+<p id="info">During closed testing, only enrolled testers can install. Return to this link after installing. This is a web preview.</p><a href="aura-privacy.html">Privacy</a>
+<script>
+const $=q=>document.querySelector(q), token=location.hash.slice(1)
+function tick(){$('time').textContent=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}
+tick();setInterval(tick,10000)
+try{
+if(!/^[a-zA-Z0-9_-]{1,6000}$/.test(token))throw Error()
+const d=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(token.replace(/-/g,'+').replace(/_/g,'/')),s=>s.charCodeAt(0))))
+if(!Number.isInteger(d.m)||d.m<0||d.m>5)throw Error()
+const a=['#52ffcf','#ff88b1','#ffbd61','#ba96ff','#8cdfff','#52ffcf'][d.m]
+$('article').style.setProperty('--tone',a);$('time').style.fontFamily=['system-ui','serif','monospace'][d.c]
+$('strong').textContent=String(d.n||'').slice(0,22)
+$('#goal').textContent=String(d.g||'').slice(0,44)
+if(d.s){$('#reveal').hidden=false;$('#reveal').onclick=()=>$('#reveal').textContent=String(d.s).slice(0,70)}
+const c=$('canvas').getContext('2d');c.fillStyle='white'
+for(let i=0;i<180;i++)c.fillRect(i*317%560,i*i*17%880,2,2)
+c.strokeStyle=a;c.lineWidth=3
+for(const line of String(d.i||'').slice(0,880).split('-')){c.beginPath();for(let i=0;i+4<=line.length;i+=4)c.lineTo(parseInt(line.slice(i,i+2),16)*560/255,parseInt(line.slice(i+2,i+4),16)*880/255);c.stroke()}
+$('#open').href='aura4k://world#'+token;$('#open').hidden=false
+}catch{$('#info').textContent='Open the complete link shared by your friend.';$('#open').style.display='none'}
+</script></html>
