@@ -10,12 +10,26 @@ video,#toggle{position:absolute;inset:0;width:100%;height:100%;object-fit:contai
 section{align-self:start;width:min(100%,410px);margin:auto;align-self:start;margin-top:0}#modes,nav{display:flex;gap:7px;justify-content:center}#modes{padding:4px;background:#182434;border-radius:28px}#modes button{flex:1;font-size:14px;font-weight:650;padding:10px 3px;border-radius:24px}#modes [aria-pressed=true]{color:#001d19;background:#aaf9df}nav{margin:18px 0}nav button{width:18%;border:2px solid transparent;border-radius:14px;overflow:hidden}nav img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}nav [aria-pressed=true]{border-color:#83ffd7}
 .cta{display:block;border-radius:16px;background:#aaf9df;color:#031d1b;text-decoration:none;font-weight:760;padding:15px;font-size:18px}aside,footer{font-size:12px;margin:9px auto}footer{padding:0 8px 16px}footer a{margin:0 4px}
 @media(max-width:720px){main{grid-template-columns:100%;padding:12px 14px 0;gap:12px}#phone{grid-row:2;width:min(62vw,clamp(150px,calc(56svh - 162px),320px));margin:5px auto}h1{font-size:clamp(22px,6vw,30px);margin:4px 0 0}small{font-size:10px}p{display:none}nav{margin:9px auto}nav img{aspect-ratio:1.22}nav button{width:17%}.cta{font-size:16px;padding:13px}aside{margin-bottom:2px}}
+
+.cta{display:flex;align-items:center;justify-content:center;gap:10px;min-height:78px;padding:8px 14px;font-size:clamp(19px,5.6vw,24px);line-height:1.15;font-weight:800;letter-spacing:-.025em;box-shadow:0 5px 24px #5df4ca30,inset 0 -3px #45cda6}
+.cta:hover{background:#c3ffec}
+.cta:active{transform:translateY(2px)}
+.tap{width:52px;flex:none;pointer-events:none;overflow:visible}
+.tap path{transform-origin:24px 16px;animation:press 2.4s ease-in-out infinite}
+.tap circle{transform-origin:24px 16px;animation:ring 2.4s ease-out infinite}
+@keyframes press{0%,60%,100%{transform:translate(3px,6px) rotate(-10deg)}25%,35%{transform:scale(.92)}}
+@keyframes ring{0%,23%{opacity:0;transform:scale(.35)}26%{opacity:1}58%,100%{opacity:0;transform:scale(1.45)}}
+@media(max-width:720px){.cta{min-height:66px;padding:6px 10px;gap:6px}.tap{width:44px}}
+@media(prefers-reduced-motion:reduce){.tap path,.tap circle{animation:none}.tap circle{opacity:.5}}
 </style>
 <main><header><small>AURA 4K · ANDROID</small><h1>Live wallpapers</h1><p>Tap the phone to switch between lock and home screens.</p></header>
 <div id="phone"><video muted playsinline loop poster="birds.jpg" src="birds.mp4" aria-label="Tropical birds"></video>
 <button id="toggle"><span id="clock"><time></time><span id="date"></span></span><span id="hint">Tap to unlock</span><span id="dock" aria-hidden="true"><i>☎</i><i>✉</i><i>✿</i><i>◉</i></span></button><button id="pause" aria-label="Play">▶</button></div>
 <section><div id="modes"><button aria-pressed="true">Lock screen</button><button aria-pressed="false">Home screen</button></div><nav aria-label="Wallpaper previews"></nav>
-<a class="cta" href="https://play.google.com/store/apps/details?id=com.aura4k.depthstudio">Get it on Google Play</a><aside>Contains ads · In-app purchases</aside></section></main>
+<a class="cta" href="https://play.google.com/store/apps/details?id=com.aura4k.depthstudio"><span>Get it on Google Play</span><svg class="tap" aria-hidden="true" viewBox="0 0 56 62" fill="none" stroke="#052c28" stroke-width="3" stroke-linejoin="round">
+<circle cx="24" cy="16" r="11" stroke="#087964"/>
+<path fill="#fff" d="M20 34V16a4 4 0 0 1 8 0v11a4 4 0 0 1 8 1v2a4 4 0 0 1 8 1v3a4 4 0 0 1 8 1v7q0 6-5 12H25L11 39q-3-4 0-7 3-2 6 1l3 3Z"/>
+</svg></a><aside>Contains ads · In-app purchases</aside></section></main>
 <footer>Lokesh Agarwal Studio · <a href="../aura-privacy.html">Privacy</a> <a href="mailto:techytech366@gmail.com">Support</a></footer>
 <script>
 
@@ -23,7 +37,7 @@ const v=document.querySelector('video'),nav=document.querySelector('nav'),names=
 for(const [id,name] of Object.entries(names)){const b=document.createElement('button'),img=new Image();img.alt=name;img.src=id+'.jpg';b.append(img);b.setAttribute('aria-pressed',id==='birds');b.onclick=()=>{for(const k of nav.children)k.setAttribute('aria-pressed',b===k);v.poster=id+'.jpg';v.src=id+'.mp4';v.setAttribute('aria-label',name);if(!paused)v.play().catch(()=>{})};nav.append(b)}
 const lang=navigator.language.split('-')[0],copy={de:['Live-Hintergründe für Android','Wähle eines der fünf Motive für eine Vorschau.','Bei Google Play ansehen','Enthält Werbung · In-App-Käufe'],fr:['Fonds d’écran animés','Choisissez une scène pour la voir en mouvement sur Android.','Voir sur Google Play','Annonces · Achats intégrés'],es:['Fondos de pantalla animados','Elige una escena para ver cómo se mueve en Android.','Ver en Google Play','Contiene anuncios · Compras en la aplicación'],no:['Levende bakgrunner','Velg et motiv for å se en forhåndsvisning.','Se på Google Play','Inneholder annonser · Kjøp i appen']};copy.pt=['Fundos de ecrã animados','Toca no telefone para alternar entre os dois ecrãs.','Ver no Google Play','Anúncios · Compras na aplicação'];
 const labels={fr:['Écran verrouillé','Accueil','Déverrouiller'],de:['Sperrbildschirm','Startbildschirm','Entsperren'],es:['Bloqueo','Inicio','Desbloquear'],pt:['Bloqueio','Início','Desbloquear'],no:['Låseskjerm','Hjemskjerm','Lås opp'],en:['Lock screen','Home screen','Tap to unlock']};
-copy.nb=copy.no;copy.nn=copy.no;if(copy[lang]){document.documentElement.lang=lang;['h1','p','.cta','aside'].forEach((s,i)=>document.querySelector(s).textContent=copy[lang][i])}
+copy.nb=copy.no;copy.nn=copy.no;if(copy[lang]){document.documentElement.lang=lang;['h1','p','.cta span','aside'].forEach((s,i)=>document.querySelector(s).textContent=copy[lang][i])}
 
 const $=s=>document.querySelector(s),modes=$('#modes').children,words=labels[lang==='nb'||lang==='nn'?'no':lang]||labels.en;
 let home=false,paused=matchMedia('(prefers-reduced-motion: reduce)').matches;
