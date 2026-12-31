@@ -26,11 +26,39 @@ section{align-self:start;width:min(100%,410px);margin:auto;align-self:start;marg
 <div id="phone"><video muted playsinline loop poster="birds.jpg" src="birds.mp4" aria-label="Tropical birds"></video>
 <button id="toggle"><span id="clock"><time></time><span id="date"></span></span><span id="hint">Tap to unlock</span><span id="dock" aria-hidden="true"><i>☎</i><i>✉</i><i>✿</i><i>◉</i></span></button><button id="pause" aria-label="Play">▶</button></div>
 <section><div id="modes"><button aria-pressed="true">Lock screen</button><button aria-pressed="false">Home screen</button></div><nav aria-label="Wallpaper previews"></nav>
-<a class="cta" href="https://play.google.com/store/apps/details?id=com.aura4k.depthstudio"><span>Get it on Google Play</span><svg class="tap" aria-hidden="true" viewBox="0 0 56 62" fill="none" stroke="#052c28" stroke-width="3" stroke-linejoin="round">
+<a class="cta" href="https://play.google.com/store/apps/details?id=com.aura4k.depthstudio&amp;utm_source=aura_web&amp;utm_campaign=aura_preview&amp;referrer=utm_source%3Daura_web%26utm_campaign%3Daura_preview" referrerpolicy="no-referrer"><span>Get it on Google Play</span><svg class="tap" aria-hidden="true" viewBox="0 0 56 62" fill="none" stroke="#052c28" stroke-width="3" stroke-linejoin="round">
 <circle cx="24" cy="16" r="11" stroke="#087964"/>
 <path fill="#fff" d="M20 34V16a4 4 0 0 1 8 0v11a4 4 0 0 1 8 1v2a4 4 0 0 1 8 1v3a4 4 0 0 1 8 1v7q0 6-5 12H25L11 39q-3-4 0-7 3-2 6 1l3 3Z"/>
 </svg></a><aside>Contains ads · In-app purchases</aside></section></main>
 <footer>Lokesh Agarwal Studio · <a href="../aura-privacy.html">Privacy</a> <a href="mailto:techytech366@gmail.com">Support</a></footer>
+<script>
+// Send only fixed campaign labels to Play. Never forward raw click IDs or arbitrary query values.
+(() => {
+  const link = document.querySelector('a.cta');
+  const play = new URL(link.href);
+  const params = new URLSearchParams(location.search);
+  const host = document.referrer ? new URL(document.referrer).hostname : '';
+  const source = (params.get('utm_source') || '').toLowerCase();
+  const ig = /(^|\.)instagram\.com$/.test(host) || /Instagram/i.test(navigator.userAgent);
+  const fb = /(^|\.)facebook\.com$/.test(host);
+  const known = {instagram:'instagram',ig:'instagram',facebook:'facebook',fb:'facebook',meta:'meta',pinterest:'pinterest',linkedin:'linkedin',youtube:'youtube',x:'x'};
+  const channel = Object.prototype.hasOwnProperty.call(known,source) ? known[source] :
+    ig ? 'instagram' : fb ? 'facebook' : params.has('fbclid') ? 'meta' : 'aura_web';
+  const paid = ['instagram','facebook','meta'].includes(channel) &&
+    ['paid_social','cpc','paid'].includes((params.get('utm_medium') || '').toLowerCase());
+  const campaign = params.get('utm_campaign');
+  const tags = new URLSearchParams({
+    utm_source:channel,
+    utm_medium:paid ? 'paid_social' : 'referral',
+    utm_campaign:paid && ['aura_ad1','aura_ad2'].includes(campaign) ? campaign :
+      paid ? 'aura_paid' : 'aura_preview'
+  });
+  for (const [key,value] of tags) play.searchParams.set(key,value);
+  play.searchParams.set('referrer',tags.toString());
+  link.href = play.href;
+  link.referrerPolicy = 'no-referrer';
+})();
+</script>
 <script>
 
 const v=document.querySelector('video'),nav=document.querySelector('nav'),names={birds:'Tropical birds',sea:'Ocean life',lights:'Northern lights',space:'Black hole',sunset:'Sunset'};
